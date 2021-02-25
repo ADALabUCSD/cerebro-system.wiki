@@ -40,7 +40,7 @@ Training and validation data can be generated in two ways:
 
     After the above step is done one time, users can create a Storage object pointing to the same storage directory and use it when performing model selection. Instead of `.fit(df)` method, they need to now invoke [`.fit_on_prepared_data()` method](https://adalabucsd.github.io/cerebro-system/api.html#cerebro.tune.GridSearch.fit_on_prepared_data).
 
-
+For both approaches, underneath Cerebro uses the [Petastorm](https://petastorm.readthedocs.io/en/latest/) library to materialize the data and subsequently read them during model training. Petastorm enables the use of Parquet storage from Tensorflow, Pytorch, and other Python-based ML training frameworks. One could also generate training and validation data using Petastorm outside of Cerebro and use them in Cerebro for model training.
 
 
 All code related to the storage layer are located inside the `cerebro.storage` package.
