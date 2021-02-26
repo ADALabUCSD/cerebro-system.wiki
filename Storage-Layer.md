@@ -1,4 +1,4 @@
-Cerebro currently supports two different storage mediums: Local file system/NFS (`cerebro.storage.LocalStore`) and HDFS (`cerebro.storage.HDFSStore`). This storage medium is used for the following tasks:
+All code related to the storage layer are located inside the `cerebro.storage` package. Cerebro currently supports two different storage mediums: Local file system/NFS (`cerebro.storage.LocalStore`) and HDFS (`cerebro.storage.HDFSStore`). This storage medium is used for the following tasks:
   - Storing training data
   - Storing model checkpoints
   - Storing model training metrics in TensorBoard format.
@@ -25,4 +25,5 @@ Training and validation data can be generated in two ways:
 
 For both approaches, behind the scenes Cerebro uses the [Petastorm](https://petastorm.readthedocs.io/en/latest/) library to materialize the data and subsequently read them during model training. Petastorm enables the use of Parquet storage from Tensorflow, Pytorch, and other Python-based ML training frameworks. One could also generate training and validation data using Petastorm outside of Cerebro and still use them for model training in Cerebro.
 
-All code related to the storage layer are located inside the `cerebro.storage` package.
+### Adding Support for a New Storage Medium
+In order to add support for a new storage medium, one has to implement a new class extending the [`cerebro.storage.Store`](https://github.com/ADALabUCSD/cerebro-system/blob/master/cerebro/storage/base.py#L25) class. `cerebro.storage.Store` class provides an abstraction over a filesystem (e.g., local vs HDFS) or blob storage database. It provides the basic semantics for reading and writing objects, and how to access objects with certain definitions. 
