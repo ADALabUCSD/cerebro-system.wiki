@@ -1,4 +1,3 @@
-## Storage Layer
 Cerebro currently supports two different storage mediums: Local file system/NFS (`cerebro.storage.LocalStore`) and HDFS (`cerebro.storage.HDFSStore`). This storage medium is used for the following tasks:
   - Storing training data
   - Storing model checkpoints
